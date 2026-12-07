@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrewBuddy AI — Create Account</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="auth-body">
+    <main class="auth-card">
+        <div class="brand-header">
+            <div class="brand-badge" aria-hidden="true">☕</div>
+            <h1 class="brand-title">BrewBuddy AI</h1>
+            <p class="brand-subtitle">Create your account</p>
+        </div>
+
+        <div id="registerAlert" class="alert alert-hidden" role="alert" aria-live="polite"></div>
+
+        <form id="registerForm" novalidate>
+            <div class="auth-field">
+                <label for="username" class="auth-label">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    class="coffee-input"
+                    autocomplete="username"
+                    minlength="3"
+                    maxlength="50"
+                    placeholder="Choose a username"
+                    required
+                />
+                <p class="coffee-hint">3–50 characters, no spaces.</p>
+            </div>
+
+            <div class="auth-field">
+                <label for="password" class="auth-label">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    class="coffee-input"
+                    autocomplete="new-password"
+                    minlength="6"
+                    maxlength="100"
+                    placeholder="Create a password"
+                    required
+                />
+                <p class="coffee-hint">At least 6 characters.</p>
+            </div>
+
+            <div class="auth-field">
+                <label for="confirmPassword" class="auth-label">Confirm Password</label>
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    class="coffee-input"
+                    autocomplete="new-password"
+                    minlength="6"
+                    maxlength="100"
+                    placeholder="Re-enter your password"
+                    required
+                />
+            </div>
+
+            <button type="submit" id="registerBtn" class="coffee-btn">Create Account</button>
+        </form>
+
+        <div class="auth-footer">
+            Already have an account?
+            <a href="/login.html" class="coffee-link">Sign in</a>
+        </div>
+    </main>
+
+    <script type="module">
+        import { extractProblemDetailMessage, getCsrfHeaders } from '/js/auth.js';
+
+        const registerForm = document.getElementById('registerForm');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+        const registerBtn = document.getElementById('registerBtn');
+        const registerAlert = document.getElementById('registerAlert');
+
+        function showAlert(message, type) {
+            registerAlert.textContent = message;
+            registerAlert.className = `alert ${type === 'error' ? 'alert-error' : 'alert-success'}`;
+        }
+
+        registerForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            registerAlert.className = 'alert alert-hidden';
+
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value;
+            const confirmPassword = confirmPasswordInput.value;
+
+            if (!username || username.length < 3 || username.length > 50) {
+                showAlert('Username must be between 3 and 50 characters.', 'error');
+                return;
+            }
+            if (/\s/.test(username)) {
+                showAlert('Username cannot contain spaces.', 'error');
+                return;
+            }
+            if (!password || password.length < 6) {
+                showAlert('Password must be at least 6 characters.', 'error');
+                return;
+            }
+            if (password !== confirmPassword) {
+                showAlert('Passwords do not match. Please re-enter them.', 'error');
+                return;
+            }
+
+            registerBtn.disabled = true;
+            registerBtn.textContent = 'Creating Account...';
+
+            try {
+                const csrfHeaders = await getCsrfHeaders();
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        ...csrfHeaders
+                    },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({ username, password })
+                });
+
+                if (!response.ok) {
+                    const message = await extractProblemDetailMessage(
+                        response,
+                        'Registration failed. Please check your details and try again.'
+                    );
+                    showAlert(message, 'error');
+                    return;
+                }
+
+                window.location.href = '/login.html?registered=true';
+            } catch (err) {
+                console.error('Registration error:', err);
+                showAlert('Network error during registration. Please try again.', 'error');
+            } finally {
+                registerBtn.disabled = false;
+                registerBtn.textContent = 'Create Account';
+            }
+        });
+    </script>
+</body>
+</html>

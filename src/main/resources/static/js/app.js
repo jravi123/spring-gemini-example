@@ -1,6 +1,10 @@
 /**
  * Frontend controller for the Personal Travel Agent application.
  */
+import { attachCsrfToForm, getCsrfHeaders, loadCurrentUser } from '/js/auth.js';
+
+attachCsrfToForm(document.getElementById('logoutForm'));
+loadCurrentUser('currentUsername');
 
 const travelForm = document.getElementById('travelForm');
 const destinationInput = document.getElementById('destination');
@@ -136,9 +140,14 @@ travelForm.addEventListener('submit', async (event) => {
     };
 
     try {
+        const csrfHeaders = await getCsrfHeaders();
         const response = await fetch('/ai/plan', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {
+                'Content-Type': 'application/json',
+                ...csrfHeaders
+            },
+            credentials: 'same-origin',
             body: JSON.stringify(payload)
         });
 
@@ -185,9 +194,14 @@ chatForm.addEventListener('submit', async (event) => {
     setChatLoading(true);
 
     try {
+        const csrfHeaders = await getCsrfHeaders();
         const response = await fetch('/ai/chat', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {
+                'Content-Type': 'application/json',
+                ...csrfHeaders
+            },
+            credentials: 'same-origin',
             body: JSON.stringify({ messages: conversationHistory })
         });
 

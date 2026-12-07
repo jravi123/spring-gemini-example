@@ -39,6 +39,14 @@ public class GlobalExceptionHandler {
 		return problem;
 	}
 
+	@ExceptionHandler(DuplicateUsernameException.class)
+	public ProblemDetail handleDuplicateUsername(DuplicateUsernameException ex) {
+		logger.warn("Duplicate username registration attempt: {}", ex.getMessage());
+		ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
+		problem.setTitle("Username Already Exists");
+		return problem;
+	}
+
 	@ExceptionHandler(NoResourceFoundException.class)
 	public ProblemDetail handleNoResourceFound(NoResourceFoundException ex) {
 		logger.debug("Static resource not found: {}", ex.getResourcePath());

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrewBuddy AI — Sign In</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="auth-body">
+    <main class="auth-card">
+        <div class="brand-header">
+            <div class="brand-badge" aria-hidden="true">☕</div>
+            <h1 class="brand-title">BrewBuddy AI</h1>
+            <p class="brand-subtitle">Sign in to your account</p>
+        </div>
+
+        <div id="statusAlert" class="alert alert-hidden" role="alert" aria-live="polite"></div>
+
+        <form id="loginForm" action="/login" method="POST">
+            <div class="auth-field">
+                <label for="username" class="auth-label">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    class="coffee-input"
+                    autocomplete="username"
+                    placeholder="Enter your username"
+                    required
+                />
+            </div>
+
+            <div class="auth-field">
+                <label for="password" class="auth-label">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    class="coffee-input"
+                    autocomplete="current-password"
+                    placeholder="Enter your password"
+                    required
+                />
+            </div>
+
+            <button type="submit" id="loginBtn" class="coffee-btn">Sign In</button>
+        </form>
+
+        <div class="auth-footer">
+            New to BrewBuddy AI?
+            <a href="/register.html" class="coffee-link">Create an account</a>
+        </div>
+    </main>
+
+    <script type="module">
+        import { attachCsrfToForm } from '/js/auth.js';
+
+        const statusAlert = document.getElementById('statusAlert');
+        const params = new URLSearchParams(window.location.search);
+
+        if (params.has('error')) {
+            statusAlert.textContent = 'Invalid username or password. Please try again.';
+            statusAlert.className = 'alert alert-error';
+        } else if (params.has('logout')) {
+            statusAlert.textContent = 'You have been signed out successfully.';
+            statusAlert.className = 'alert alert-success';
+        } else if (params.has('registered')) {
+            statusAlert.textContent = 'Account created successfully! Please sign in.';
+            statusAlert.className = 'alert alert-success';
+        }
+
+        attachCsrfToForm(document.getElementById('loginForm'));
+    </script>
+</body>
+</html>

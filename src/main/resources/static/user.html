@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Users</title>
+    <link rel="stylesheet" href="/css/styles.css">
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -133,8 +134,17 @@
 </head>
 <body>
     <div class="container">
-        <div style="margin-bottom: 12px;">
-            <a href="/" style="color: #007bff; text-decoration: none; font-size: 14px; font-weight: bold;">&larr; Back to Travel Planner</a>
+        <div class="brewbuddy-topbar">
+            <div class="brewbuddy-topbar-left">
+                <span class="brewbuddy-brand-pill">☕ BrewBuddy AI</span>
+                <span>Signed in as <strong id="currentUsername">...</strong></span>
+            </div>
+            <div class="brewbuddy-topbar-right">
+                <a href="/" class="coffee-link" style="font-size: 14px;">&larr; Back to Travel Planner</a>
+                <form id="logoutForm" action="/logout" method="POST" style="margin: 0;">
+                    <button type="submit" id="logoutBtn" class="brewbuddy-logout-btn">Logout</button>
+                </form>
+            </div>
         </div>
         <h1>Create New User</h1>
         <form id="userForm">
@@ -167,7 +177,12 @@
         </table>
     </div>
 
-    <script>
+    <script type="module">
+        import { attachCsrfToForm, getCsrfHeaders, loadCurrentUser } from '/js/auth.js';
+
+        attachCsrfToForm(document.getElementById('logoutForm'));
+        loadCurrentUser('currentUsername');
+
         const userForm = document.getElementById('userForm');
         const responseDiv = document.getElementById('response');
         const submitBtn = userForm.querySelector('button[type="submit"]');
@@ -274,11 +289,14 @@
             responseDiv.innerText = '';
 
             try {
+                const csrfHeaders = await getCsrfHeaders();
                 const response = await fetch('/ai/user', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
+                        ...csrfHeaders
                     },
+                    credentials: 'same-origin',
                     body: JSON.stringify(userData),
                 });
 
