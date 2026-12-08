@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrewBuddy AI — My Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="profile-body">
+    <main class="profile-shell">
+        <div class="brewbuddy-topbar">
+            <div class="brewbuddy-topbar-left">
+                <span class="brewbuddy-brand-pill">☕ BrewBuddy AI</span>
+                <span>Signed in as <strong id="currentUsername">...</strong></span>
+            </div>
+            <div class="brewbuddy-topbar-right">
+                <a href="/" class="coffee-link text-sm">&larr; Travel Planner</a>
+                <a href="/profile.html" class="coffee-link coffee-link-active text-sm" aria-current="page">My Profile</a>
+                <a href="/user.html" class="coffee-link text-sm">Create User (Datastore Demo)</a>
+                <form id="logoutForm" action="/logout" method="POST" style="margin: 0;">
+                    <button type="submit" id="logoutBtn" class="brewbuddy-logout-btn">Logout</button>
+                </form>
+            </div>
+        </div>
+
+        <section class="profile-card" aria-labelledby="profileHeading">
+            <div class="brand-header">
+                <div class="brand-badge" aria-hidden="true">☕</div>
+                <h1 id="profileHeading" class="brand-title">My Profile</h1>
+                <p class="brand-subtitle">View and update your BrewBuddy AI account information</p>
+            </div>
+
+            <div id="incompleteProfileNotice" class="alert alert-warning alert-hidden" role="status">
+                Your account does not have profile details saved yet. Add your first name, last name, and email address below.
+            </div>
+
+            <div id="profileAlert" class="alert alert-hidden" role="alert" aria-live="polite"></div>
+
+            <div class="profile-meta" aria-label="Account summary">
+                <div class="profile-meta-item">
+                    <span class="profile-meta-label">Username</span>
+                    <strong id="profileUsername" class="profile-meta-value">—</strong>
+                </div>
+                <div class="profile-meta-item">
+                    <span class="profile-meta-label">Member Since</span>
+                    <strong id="profileCreatedAt" class="profile-meta-value">—</strong>
+                </div>
+            </div>
+
+            <form id="profileForm" novalidate>
+                <div class="auth-row">
+                    <div class="auth-field">
+                        <label for="firstName" class="auth-label">First Name</label>
+                        <input
+                            type="text"
+                            id="firstName"
+                            name="firstName"
+                            class="coffee-input"
+                            autocomplete="given-name"
+                            maxlength="100"
+                            placeholder="Enter your first name"
+                            required
+                        />
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="lastName" class="auth-label">Last Name</label>
+                        <input
+                            type="text"
+                            id="lastName"
+                            name="lastName"
+                            class="coffee-input"
+                            autocomplete="family-name"
+                            maxlength="100"
+                            placeholder="Enter your last name"
+                            required
+                        />
+                    </div>
+                </div>
+
+                <div class="auth-field">
+                    <label for="email" class="auth-label">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        class="coffee-input"
+                        autocomplete="email"
+                        maxlength="254"
+                        placeholder="you@example.com"
+                        required
+                    />
+                </div>
+
+                <button type="submit" id="saveProfileBtn" class="coffee-btn">Save Profile</button>
+            </form>
+        </section>
+
+        <section class="profile-card danger-card" aria-labelledby="dangerHeading">
+            <h2 id="dangerHeading" class="danger-title">Delete Account</h2>
+            <p class="danger-description">
+                Permanently delete your BrewBuddy AI account and personal details from Google Cloud Datastore.
+                This action cannot be undone and will immediately sign you out.
+            </p>
+            <button type="button" id="openDeleteDialogBtn" class="coffee-danger-btn">
+                Delete My Account
+            </button>
+        </section>
+    </main>
+
+    <dialog id="deleteConfirmDialog" class="coffee-dialog" aria-labelledby="deleteDialogTitle" aria-describedby="deleteDialogDesc">
+        <div class="coffee-dialog-content">
+            <h2 id="deleteDialogTitle" class="danger-title">Confirm Account Deletion</h2>
+            <p id="deleteDialogDesc" class="danger-description">
+                Are you sure you want to permanently delete your account? Enter your current password to confirm.
+            </p>
+
+            <div id="deleteAlert" class="alert alert-hidden" role="alert" aria-live="polite"></div>
+
+            <form id="deleteAccountForm" novalidate>
+                <div class="auth-field">
+                    <label for="deletePassword" class="auth-label">Current Password</label>
+                    <input
+                        type="password"
+                        id="deletePassword"
+                        name="password"
+                        class="coffee-input"
+                        autocomplete="current-password"
+                        placeholder="Enter your current password"
+                        required
+                    />
+                </div>
+
+                <div class="dialog-actions">
+                    <button type="button" id="cancelDeleteBtn" class="coffee-btn-secondary">Cancel</button>
+                    <button type="submit" id="confirmDeleteBtn" class="coffee-danger-btn">Permanently Delete</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <script type="module" src="/js/profile.js"></script>
+</body>
+</html>

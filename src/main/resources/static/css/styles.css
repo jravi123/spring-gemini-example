@@ -1,3 +1,15 @@
+:root {
+    --cream-bg: #faf5ee;
+    --cream-accent: #f3e8d8;
+    --card-bg: #fffdf9;
+    --coffee-dark: #362012;
+    --coffee-primary: #5c3a21;
+    --coffee-hover: #462b18;
+    --coffee-muted: #6e5443;
+    --latte-border: #dfd0bf;
+    --caramel-focus: #8c5a32;
+}
+
 body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
@@ -17,9 +29,378 @@ body {
 
 /* Accessible high-contrast focus ring */
 input:focus-visible,
-button:focus-visible {
-    outline: 3px solid #2563eb;
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--caramel-focus);
     outline-offset: 2px;
+}
+
+/* Cream & Coffee-Brown Authentication Theme */
+.auth-body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: linear-gradient(145deg, var(--cream-bg) 0%, var(--cream-accent) 100%);
+    color: var(--coffee-dark);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 460px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--latte-border);
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: 0 12px 30px rgba(54, 32, 18, 0.1);
+}
+
+.auth-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0 0.9rem;
+}
+
+@media (min-width: 480px) {
+    .auth-row {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.brand-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.brand-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 9999px;
+    background-color: var(--cream-accent);
+    border: 1px solid var(--latte-border);
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.brand-title {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--coffee-dark);
+}
+
+.brand-subtitle {
+    margin: 0.35rem 0 0;
+    font-size: 0.925rem;
+    color: var(--coffee-muted);
+}
+
+.auth-field {
+    margin-bottom: 1.1rem;
+}
+
+.auth-label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--coffee-dark);
+}
+
+.coffee-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--latte-border);
+    border-radius: 0.5rem;
+    background-color: #ffffff;
+    color: var(--coffee-dark);
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.coffee-input:focus {
+    outline: none;
+    border-color: var(--caramel-focus);
+    box-shadow: 0 0 0 3px rgba(140, 90, 50, 0.18);
+}
+
+.coffee-hint {
+    margin: 0.3rem 0 0;
+    font-size: 0.78rem;
+    color: var(--coffee-muted);
+}
+
+.coffee-btn {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: none;
+    border-radius: 0.5rem;
+    background-color: var(--coffee-primary);
+    color: #fffaf3;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.coffee-btn:hover:not(:disabled) {
+    background-color: var(--coffee-hover);
+}
+
+.coffee-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.auth-footer {
+    margin-top: 1.35rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--latte-border);
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--coffee-muted);
+}
+
+.coffee-link {
+    color: var(--coffee-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.coffee-link:hover {
+    text-decoration: underline;
+    color: var(--coffee-hover);
+}
+
+.alert {
+    padding: 0.75rem 0.95rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    margin-bottom: 1.15rem;
+    line-height: 1.4;
+}
+
+.alert-hidden {
+    display: none;
+}
+
+.alert-error {
+    background-color: #fdf2f2;
+    border: 1px solid #f3c6c6;
+    color: #991b1b;
+}
+
+.alert-success {
+    background-color: #f2fbf4;
+    border: 1px solid #b7e4c7;
+    color: #1e5631;
+}
+
+.alert-warning {
+    background-color: #fef9ec;
+    border: 1px solid #ead196;
+    color: #7a4f01;
+}
+
+.coffee-link-active {
+    text-decoration: underline;
+    color: var(--coffee-dark);
+}
+
+/* BrewBuddy AI authenticated navigation bar */
+.brewbuddy-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.25rem;
+    background-color: var(--cream-bg);
+    border: 1px solid var(--latte-border);
+    border-radius: 0.75rem;
+    color: var(--coffee-dark);
+}
+
+.brewbuddy-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.9rem;
+}
+
+.brewbuddy-brand-pill {
+    font-weight: 700;
+    color: var(--coffee-primary);
+}
+
+.brewbuddy-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.brewbuddy-logout-btn {
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--coffee-primary);
+    border-radius: 0.45rem;
+    background-color: var(--coffee-primary);
+    color: #fffaf3;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    width: auto;
+}
+
+.brewbuddy-logout-btn:hover {
+    background-color: var(--coffee-hover);
+}
+
+/* My Profile Page Theme */
+.profile-body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 1.5rem;
+    background: linear-gradient(145deg, var(--cream-bg) 0%, var(--cream-accent) 100%);
+    color: var(--coffee-dark);
+}
+
+.profile-shell {
+    max-width: 780px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.profile-shell .brewbuddy-topbar {
+    margin-bottom: 0;
+}
+
+.profile-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--latte-border);
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: 0 12px 30px rgba(54, 32, 18, 0.08);
+}
+
+.profile-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    margin-bottom: 1.25rem;
+    background-color: var(--cream-bg);
+    border: 1px solid var(--latte-border);
+    border-radius: 0.65rem;
+}
+
+.profile-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.profile-meta-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--coffee-muted);
+    font-weight: 600;
+}
+
+.profile-meta-value {
+    font-size: 0.95rem;
+    color: var(--coffee-dark);
+}
+
+.danger-card {
+    border-color: #ebc9c9;
+}
+
+.danger-title {
+    margin: 0 0 0.45rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #8b1e1e;
+}
+
+.danger-description {
+    margin: 0 0 1rem;
+    font-size: 0.92rem;
+    color: var(--coffee-muted);
+    line-height: 1.5;
+}
+
+.coffee-danger-btn {
+    padding: 0.65rem 1.15rem;
+    border: 1px solid #991b1b;
+    border-radius: 0.5rem;
+    background-color: #991b1b;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.coffee-danger-btn:hover:not(:disabled) {
+    background-color: #7f1d1d;
+}
+
+.coffee-danger-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.coffee-btn-secondary {
+    padding: 0.65rem 1.15rem;
+    border: 1px solid var(--latte-border);
+    border-radius: 0.5rem;
+    background-color: var(--cream-bg);
+    color: var(--coffee-dark);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.coffee-btn-secondary:hover:not(:disabled) {
+    background-color: var(--cream-accent);
+}
+
+.coffee-dialog {
+    border: 1px solid var(--latte-border);
+    border-radius: 1rem;
+    padding: 0;
+    max-width: 440px;
+    width: calc(100% - 2rem);
+    background-color: var(--card-bg);
+    color: var(--coffee-dark);
+    box-shadow: 0 20px 45px rgba(54, 32, 18, 0.22);
+}
+
+.coffee-dialog::backdrop {
+    background-color: rgba(54, 32, 18, 0.5);
+}
+
+.coffee-dialog-content {
+    padding: 1.75rem;
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
 }
 
 /* Clean typography formatting for rendered Markdown content */
