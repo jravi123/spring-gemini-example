@@ -44,6 +44,10 @@ public class AuthService implements UserDetailsService {
 	 * @throws DuplicateUsernameException if an account with the same username already exists
 	 */
 	public UserAccount registerUser(RegisterRequest request) {
+		if (!StringUtils.hasText(request.password()) || !request.password().equals(request.confirmPassword())) {
+			throw new IllegalArgumentException("Passwords do not match.");
+		}
+
 		String trimmedUsername = request.username().trim();
 		String normalizedId = normalizeUsername(trimmedUsername);
 
@@ -59,6 +63,9 @@ public class AuthService implements UserDetailsService {
 				trimmedUsername,
 				passwordHash,
 				DEFAULT_ROLE,
+				request.firstName().trim(),
+				request.lastName().trim(),
+				request.email().trim(),
 				Instant.now());
 
 		UserAccount saved = this.userAccountRepository.save(account);

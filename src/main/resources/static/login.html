@@ -68,6 +68,9 @@
         } else if (params.has('registered')) {
             statusAlert.textContent = 'Account created successfully! Please sign in.';
             statusAlert.className = 'alert alert-success';
+        } else if (params.has('deleted')) {
+            statusAlert.textContent = 'Your account has been permanently deleted.';
+            statusAlert.className = 'alert alert-success';
         }
 
         attachCsrfToForm(document.getElementById('loginForm'));

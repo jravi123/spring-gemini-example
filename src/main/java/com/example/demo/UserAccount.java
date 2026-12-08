@@ -23,16 +23,37 @@ public class UserAccount {
 
 	private String role;
 
+	private String firstName;
+
+	private String lastName;
+
+	private String email;
+
 	private Instant createdAt;
 
 	public UserAccount() {
 	}
 
 	public UserAccount(String id, String username, String passwordHash, String role, Instant createdAt) {
+		this(id, username, passwordHash, role, null, null, null, createdAt);
+	}
+
+	public UserAccount(
+			String id,
+			String username,
+			String passwordHash,
+			String role,
+			String firstName,
+			String lastName,
+			String email,
+			Instant createdAt) {
 		this.id = id;
 		this.username = username;
 		this.passwordHash = passwordHash;
 		this.role = role;
+		this.firstName = firstName;
+		this.lastName = lastName;
+		this.email = email;
 		this.createdAt = createdAt;
 	}
 
@@ -66,6 +87,30 @@ public class UserAccount {
 
 	public void setRole(String role) {
 		this.role = role;
+	}
+
+	public String getFirstName() {
+		return this.firstName;
+	}
+
+	public void setFirstName(String firstName) {
+		this.firstName = firstName;
+	}
+
+	public String getLastName() {
+		return this.lastName;
+	}
+
+	public void setLastName(String lastName) {
+		this.lastName = lastName;
+	}
+
+	public String getEmail() {
+		return this.email;
+	}
+
+	public void setEmail(String email) {
+		this.email = email;
 	}
 
 	public Instant getCreatedAt() {

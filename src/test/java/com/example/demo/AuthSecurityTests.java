@@ -157,12 +157,18 @@ class AuthSecurityTests {
 				.content("""
 						{
 						  "username": "EspressoFan",
-						  "password": "mySecretPassword123"
+						  "firstName": "Elena",
+						  "lastName": "Roast",
+						  "email": "elena@brewbuddy.ai",
+						  "password": "mySecretPassword123",
+						  "confirmPassword": "mySecretPassword123"
 						}
 						"""))
 				.andExpect(status().isCreated())
 				.andExpect(jsonPath("$.username").value("EspressoFan"))
-				.andExpect(jsonPath("$.message").value("Account created successfully."));
+				.andExpect(jsonPath("$.message").value("Account created successfully."))
+				.andExpect(jsonPath("$.password").doesNotExist())
+				.andExpect(jsonPath("$.passwordHash").doesNotExist());
 
 		ArgumentCaptor<UserAccount> captor = ArgumentCaptor.forClass(UserAccount.class);
 		verify(userAccountRepository).save(captor.capture());
@@ -170,6 +176,9 @@ class AuthSecurityTests {
 		UserAccount saved = captor.getValue();
 		assertThat(saved.getId()).isEqualTo("espressofan");
 		assertThat(saved.getUsername()).isEqualTo("EspressoFan");
+		assertThat(saved.getFirstName()).isEqualTo("Elena");
+		assertThat(saved.getLastName()).isEqualTo("Roast");
+		assertThat(saved.getEmail()).isEqualTo("elena@brewbuddy.ai");
 		assertThat(saved.getPasswordHash()).isNotEqualTo("mySecretPassword123");
 		assertThat(saved.getPasswordHash()).startsWith("$2");
 		assertThat(passwordEncoder.matches("mySecretPassword123", saved.getPasswordHash())).isTrue();
@@ -189,7 +198,11 @@ class AuthSecurityTests {
 				.content("""
 						{
 						  "username": "CoffeeLover",
-						  "password": "password123"
+						  "firstName": "Sam",
+						  "lastName": "Latte",
+						  "email": "sam@brewbuddy.ai",
+						  "password": "password123",
+						  "confirmPassword": "password123"
 						}
 						"""))
 				.andExpect(status().isConflict())
@@ -208,7 +221,11 @@ class AuthSecurityTests {
 				.content("""
 						{
 						  "username": "ab",
-						  "password": "123"
+						  "firstName": "",
+						  "lastName": "Doe",
+						  "email": "not-an-email",
+						  "password": "123",
+						  "confirmPassword": "456"
 						}
 						"""))
 				.andExpect(status().isBadRequest())
@@ -355,12 +372,17 @@ class AuthSecurityTests {
 		when(repo.existsById("roaster")).thenReturn(false);
 		when(repo.save(any(UserAccount.class))).thenAnswer(inv -> inv.getArgument(0));
 
-		UserAccount created = service.registerUser(new RegisterRequest("Roaster", "strongPass1"));
+		UserAccount created = service.registerUser(new RegisterRequest(
+				"Roaster", "Riley", "Beans", "riley@brewbuddy.ai", "strongPass1", "strongPass1"));
 		assertThat(created.getUsername()).isEqualTo("Roaster");
+		assertThat(created.getFirstName()).isEqualTo("Riley");
+		assertThat(created.getLastName()).isEqualTo("Beans");
+		assertThat(created.getEmail()).isEqualTo("riley@brewbuddy.ai");
 		assertThat(encoder.matches("strongPass1", created.getPasswordHash())).isTrue();
 
 		when(repo.existsById("roaster")).thenReturn(true);
-		assertThatThrownBy(() -> service.registerUser(new RegisterRequest("roaster", "strongPass1")))
+		assertThatThrownBy(() -> service.registerUser(new RegisterRequest(
+				"roaster", "Riley", "Beans", "riley@brewbuddy.ai", "strongPass1", "strongPass1")))
 				.isInstanceOf(DuplicateUsernameException.class)
 				.hasMessageContaining("already taken");
 

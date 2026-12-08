@@ -146,6 +146,10 @@
 				<groupId>com.github.spotbugs</groupId>
 				<artifactId>spotbugs-maven-plugin</artifactId>
 				<version>4.10.2.0</version>
+
+			<configuration>
+        <excludeFilterFile>spotbugs-exclude.xml</excludeFilterFile>
+    </configuration>
 				<executions>
 					<execution>
 						<goals>

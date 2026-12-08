@@ -1,0 +1,8 @@
+<FindBugsFilter>
+    <!-- Spring-managed service dependency injection -->
+    <Match>
+        <Class name="com.example.demo.ProfileController"/>
+        <Method name="&lt;init&gt;"/>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+    </Match>
+</FindBugsFilter>

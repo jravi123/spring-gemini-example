@@ -14,5 +14,6 @@ public class WebConfig implements WebMvcConfigurer {
 	public void addViewControllers(ViewControllerRegistry registry) {
 		registry.addViewController("/login").setViewName("forward:/login.html");
 		registry.addViewController("/register").setViewName("forward:/register.html");
+		registry.addViewController("/profile").setViewName("forward:/profile.html");
 	}
 }
